@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>降价后的日销目标</title>
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,"Microsoft Yahei",sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}main{max-width:680px;margin:auto;padding:clamp(20px,5vw,52px) 5%}h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:12px 0 22px}button,input{font:inherit;accent-color:var(--a);min-height:44px}button{padding:6px 13px;border:1px solid currentColor;color:inherit;background:transparent;border-radius:7px;cursor:pointer}button[aria-pressed=true],.primary{background:var(--a);color:var(--bg);border-color:var(--a)}button:disabled{opacity:.5;cursor:default}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}input[type=range]{width:100%;margin:0}b,small{color:var(--a)}small{font-weight:650;letter-spacing:.09em}p{margin:12px 0}:root{--bg:#f7efe0;--ink:#38281c;--a:#944019}section{background:#fffdf7;padding:22px;border-top:4px solid;border-bottom:2px dashed #b99d84}strong{font-size:48px;line-height:1.2}label{display:flex;justify-content:space-between}summary{cursor:pointer}details{font-size:15px;margin-top:20px}</style>
+<main>
+<small>咖啡店 / 月度试算</small><h1>降价后，每天得卖几杯？</h1>
+<section><label for="price">试卖单价<b id="tag"></b></label><input type="range" id="price" min="5" max="20" value="15" step=".5">
+<label><span>5 元</span><span>原价 20 元</span></label>
+<div aria-live="polite" id="answer"></div></section>
+<p id="base"></p><details><summary>为什么固定开支没改变杯数差？</summary>两种定价都扣同一笔固定开支。用原来每天卖咖啡扣除每杯成本后的余额，除以新单价扣除成本后的余额，向上取整。<p id="math"></p></details></main><script>
+const old=+price.max,cost=7,qty=80,days=26,fixed=18000,goal=(old-cost)*qty,profit=goal*days-fixed;
+base.textContent=`原来每天卖 ${qty} 杯，每杯成本 ${cost} 元。每月营业 ${days} 天，扣除固定开支 ${fixed} 元，月利润 ${profit} 元。`;
+price.oninput=()=>{
+ const p=+price.value,m=p-cost,n=m>0?Math.ceil(goal/m):null;
+ tag.textContent=p+' 元 / 杯';
+ answer.innerHTML=(n?`<p>维持月利润至少需要</p><strong>${n}</strong> 杯 / 天<p><b>${n===qty?'销量无需增加':'每天多卖 '+(n-qty)+' 杯，增加 '+((n/qty-1)*100).toFixed(1)+'%'}</b>。按此销量，月利润 ${n*m*days-fixed} 元。</p>`:`<p><b>卖再多也达不到原利润。</b>每杯${m?'倒贴 '+(-m)+' 元':'刚好抵掉成本'}。</p>`)+`仍卖 ${qty} 杯 / 天，月利润 ${qty*m*days-fixed} 元。`;
+ math.textContent=`${goal} ÷ (${p} − ${cost})`+(n?'，向上取整得 '+n+' 杯。':'，每杯余额必须大于零。');
+};price.oninput()</script></html>

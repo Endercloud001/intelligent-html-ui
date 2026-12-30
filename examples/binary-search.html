@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>找一个数</title>
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,"Microsoft Yahei",sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}main{max-width:680px;margin:auto;padding:clamp(20px,5vw,52px) 5%}h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:12px 0 22px}button,input{font:inherit;accent-color:var(--a);min-height:44px}button{padding:6px 13px;border:1px solid currentColor;color:inherit;background:transparent;border-radius:7px;cursor:pointer}button[aria-pressed=true],.primary{background:var(--a);color:var(--bg);border-color:var(--a)}button:disabled{opacity:.5;cursor:default}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}input[type=range]{width:100%;margin:0}b,small{color:var(--a)}small{font-weight:650;letter-spacing:.09em}p{margin:12px 0}:root{--bg:#f3f6fa;--ink:#182f46;--a:#1353ae}input{width:78px;padding:4px}section{margin-top:20px}article{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:6px 0}i{font:600 15px/30px system-ui;text-align:center;background:white;border:1px solid #b1c6d7;border-radius:4px}.off{background:#e0e5eb;color:#596873;border-color:transparent}.now{background:#1353ae;color:white}.hit{background:#087451;color:white}p{font-size:15px;min-height:3.3em;margin:0}h1{margin:0 0 10px}</style>
+<main>
+<h1>从 1 到 31，谁先找到？</h1><div class="row"><label>找 <input id="num" type="number" value="24" min="-99" max="99"></label><button id="miss">试找 32</button><button id="again">试找 24</button></div>
+<div id="boards" aria-live="polite"></div>
+<div class="row"><button id="prev">上一步</button><button class="primary" id="next">下一步</button><button id="end">看结果</button></div><p>蓝色为本次比较，灰色已排除，绿色命中。二分查找能一次排除半边，因为数字已经排好序。</p></main><script>
+let step=1;
+function trace(t,binary){
+ let l=1,r=31,out=[];
+ while(l<=r){
+ const i=binary?Math.floor((l+r)/2):l,ok=i===t;
+ if(!ok){if(!binary||i<t)l=i+1;else r=i-1}
+ const done=ok||l>r;
+ out.push({i,l,r,ok,desc:ok?i+' = '+t+'，找到！':i+(i<t?' < ':' > ')+t+'，'+(done?'没有候选，未找到。':binary?'只保留 '+l+' 至 '+r+'。':'往右看 '+l+'。')});
+ if(done)break;
+ }return out
+}
+function show(){
+ const t=num.valueAsNumber,valid=num.checkValidity()&&Number.isInteger(t);
+ const lists=valid?[trace(t,false),trace(t,true)]:[],total=valid?Math.max(...lists.map(x=>x.length)):0;
+ step=Math.max(1,Math.min(step,total));
+ prev.disabled=step<=1;next.disabled=end.disabled=step>=total;
+ boards.innerHTML=valid?lists.map((list,j)=>{
+ const k=Math.min(step,list.length),{i,l,r,ok,desc}=list[k-1];
+ return `<section><b>${j?'二分 · 取中点':'线性 · 从左往右'}</b>　已比较 ${k} 次<article>${Array.from({length:31},(_,x)=>x+1).map(n=>'<i class="'+(n===i?ok?'hit':'now':ok||n<l||n>r?'off':'')+'">'+n+'</i>').join('')}</article><p>${desc}</p></section>`
+ }).join(''):'请输入 −99 至 99 的整数。'
+}
+num.oninput=()=>{step=1;show()};miss.onclick=()=>{num.value=32;num.oninput()};again.onclick=()=>{num.value=24;num.oninput()};
+prev.onclick=()=>{step--;show()};next.onclick=()=>{step++;show()};end.onclick=()=>{step=31;show()};show()
+</script></html>

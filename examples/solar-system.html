@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>火星的一年</title>
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,"Microsoft Yahei",sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}main{max-width:680px;margin:auto;padding:clamp(20px,5vw,52px) 5%}h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:12px 0 22px}button,input{font:inherit;accent-color:var(--a);min-height:44px}button{padding:6px 13px;border:1px solid currentColor;color:inherit;background:transparent;border-radius:7px;cursor:pointer}button[aria-pressed=true],.primary{background:var(--a);color:var(--bg);border-color:var(--a)}button:disabled{opacity:.5;cursor:default}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}input[type=range]{width:100%;margin:0}b,small{color:var(--a)}small{font-weight:650;letter-spacing:.09em}p{margin:12px 0}:root{--bg:#0e1b30;--ink:#eef7ff;--a:#80dfed}main{max-width:620px;padding-top:22px}svg{display:block;width:min(100%,42vh);margin:auto}h1{margin:4px 0}p{font-size:15px}#mars{color:#ffae89}.row button{font-size:15px;padding:6px 9px}</style>
+<main>
+<small>圆轨道实验</small><h1>地球绕完一圈，火星在哪？</h1>
+<svg viewBox="-122 -122 244 244" role="img" aria-label="俯视太阳系，行星从右侧虚线起逆时针运行">
+<path d="M0 0H115" stroke="#8294ab" stroke-dasharray="3 4"/><circle r="10" fill="#f9c563"/><g id="rings"></g></svg>
+<div id="read" aria-live="polite"></div><label for="years">从同侧出发，经过 <b id="elapsed"></b> 地球年</label>
+<input id="years" type="range" min="0" max="4" step="any" value="1">
+<div class="row"><button id="zero">起点</button><button id="earthYear">地球一圈</button><button id="marsYear">火星一圈</button></div>
+<p>拖动时间，观察两颗行星如何错开。轨道半径越大，公转周期越长。周期（地球年）= 半径（AU）<sup>1.5</sup>。轨道按比例绘制，星体放大，忽略行星相互作用。</p></main><script>
+const planets=[['地球',1,'#80dfed'],['火星',1.524,'#ffae89']];
+function draw(){
+ const t=+years.value;
+ elapsed.textContent=t.toFixed(3);
+ let chart='',labels='';
+ for(const [name,a,c] of planets){
+ const period=a**1.5,n=t/period,r=a*67,angle=-n*Math.PI*2;
+ chart+=`<g stroke="${c}" fill="none"><circle r="${r}" opacity=".3"/><circle r="${r}" pathLength="1" stroke-width="3" transform="scale(1 -1)" stroke-dasharray="${n%1||Number(n>0)} 1"/><circle cx="${r*Math.cos(angle)}" cy="${r*Math.sin(angle)}" r="5" fill="${c}"/></g>`;
+ labels+=`<div style="color:${c};font-size:clamp(13px,3.9vw,17px)">${name} · ${a} AU　周期 ${+period.toFixed(3)} 年　已绕 ${n.toFixed(3)} 圈</div>`
+ }rings.innerHTML=chart;read.innerHTML=labels
+}
+years.oninput=draw;
+[zero,earthYear,marsYear].forEach((b,i)=>b.onclick=()=>{years.value=i?planets[i-1][1]**1.5:0;draw()});draw()
+</script></html>
