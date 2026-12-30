@@ -6,105 +6,384 @@
 <title>Intelligent HTML UI · Interactive examples</title>
 <meta name="description" content="Try a coffee pricing experiment, step through binary search, or trace the orbit of Mars. Single-file interactive HTML examples.">
 <style>
-:root{--ink:#143d36;--paper:#f9f6ec;--dim:#4a655e;--accent:#b93e1d;--line:#c9d3c6}
+:root{--paper:#f8f6ef;--ink:#143c34;--muted:#526960;--accent:#b64120;--line:#d5d9ce;--panel:#103e35;--hi:#ffb48e;--white:#fffaf0;--mono:ui-monospace,Consolas,monospace}
+body[data-scene=profit]{--panel:#48291f;--hi:#ffcb8b}
+body[data-scene=search]{--accent:#245abb;--panel:#112e58;--hi:#95dbff;--ink:#122e54;--paper:#f3f7fa}
+body[data-scene=orbit]{--accent:#295ba0;--panel:#0c1d36;--hi:#9bdefa;--ink:#152c4c;--paper:#f2f5f8}
+body[data-scene=gates]{--accent:#a63522;--panel:#472621;--hi:#f6bc79;--ink:#40211b;--paper:#f9f2e5}
 *{box-sizing:border-box}
-body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
-main{width:min(1140px,91%);margin:auto}
-header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header{padding:23px 0;border-bottom:1px solid var(--ink)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.6px;font-size:20px}
-button,a{color:inherit;font:inherit;cursor:pointer}
-button{border:1px solid var(--line);padding:7px 14px;border-radius:22px;background:transparent}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1210px,91%);margin:auto}
+header,nav,.row,.key,footer,.buttons,.brand,.tabs,button,.next{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{padding:23px 0}
+.brand{font-weight:750;font-size:21px;letter-spacing:-.6px}
+svg{display:block}
+button,a,input{font:inherit;color:inherit;cursor:pointer}
 a{text-decoration:none}
-a:hover,button:hover{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-nav{font-size:14px;font-weight:600}
-.lab{display:grid;grid-template-columns:1fr 1.08fr;gap:7%;align-items:center;padding:clamp(35px,5vw,70px) 0}
-small{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:1.3px;color:var(--accent)}
-h1{font:normal clamp(44px,5.25vw,76px)/1.01 Georgia,serif;letter-spacing:-.055em;margin:22px 0}
-h1 em{color:var(--accent)}
-:lang(zh) h1{font-family:"Songti SC",SimSun,serif;font-weight:700;font-size:clamp(34px,4vw,55px);line-height:1.23;letter-spacing:-.03em}
-p{color:var(--dim);max-width:46ch;margin:16px 0;font-size:17px}
-.price{font-size:26px;color:var(--accent);font-weight:750}
-label{font-weight:650}
-input{cursor:pointer;accent-color:var(--accent);width:100%;height:32px;margin:0}
-.ticks{font-size:13px;color:var(--dim)}
-.board{background:#103f37;color:#fff8e9;border-radius:22px;padding:clamp(20px,3vw,38px)}
-.board strong{display:block;font:normal clamp(62px,7vw,100px)/1 Georgia,serif;letter-spacing:-.045em}
-.board b{color:#ffb389;font:600 15px/1.4 system-ui;text-align:right;max-width:52%;font-variant-numeric:tabular-nums}
-#cups{display:block;width:100%;margin:18px 0}
-.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#fff8e9}
-.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff8e9;margin-right:6px}
-.key span+span:before{background:#ffb389}
-details{font-size:14px;color:var(--dim);margin-top:20px}
+button{border:1px solid var(--line);background:transparent;font-size:14px;line-height:1.3;padding:10px 15px;border-radius:10px;justify-content:center;font-weight:600;gap:7px;min-height:42px}
+button:disabled{opacity:.47;cursor:default}
+button:not(:disabled):hover,a:hover{color:var(--accent);border-color:currentColor}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{font-size:14px;font-weight:600;gap:23px}
+nav button{border-radius:25px;padding:7px 15px;min-height:37px}
+.tabs{border-block:1px solid var(--line);gap:0;justify-content:space-between}
+.tabs button{border:0;border-radius:0;padding:17px 8px;position:relative;flex:1;color:var(--muted);font-size:15px;white-space:nowrap}
+.tabs button[aria-current]{color:var(--accent)}
+.tabs button[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor}
+.lab{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:6%;align-items:center;padding:clamp(34px,4vw,64px) 0}
+small,.micro{font:600 12px/1.5 var(--mono);letter-spacing:1.3px}
+small{color:var(--accent);display:flex;align-items:center;gap:12px}
+small:after{content:"";width:45px;border-top:1px solid}
+h1{font:normal clamp(40px,4.65vw,66px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:19px 0}
+em{color:var(--accent)}
+:lang(zh) h1{font-family:"Songti SC",SimSun,serif;font-weight:bold;line-height:1.24;font-size:clamp(36px,3.65vw,52px);letter-spacing:-.03em}
+:lang(zh) em{font-style:normal}
+p{color:var(--muted);margin:14px 0 20px;line-height:1.8}
+label{font-weight:600;font-size:15px}
+output{font-weight:720;font-size:24px;color:var(--accent)}
+input[type=range]{appearance:none;background:linear-gradient(to right,var(--accent) var(--progress),var(--line) var(--progress)) center/100% 5px no-repeat;width:100%;height:33px;display:block;margin:0}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--accent);border:3px solid var(--paper);border-radius:50%;width:21px;height:21px;box-shadow:0 0 0 1px var(--accent)}
+input[type=range]::-moz-range-thumb{background:var(--accent);border:3px solid var(--paper);border-radius:50%;width:17px;height:17px}
+input[type=number]{width:82px;background:transparent;padding:6px;border:1px solid var(--muted);border-radius:8px;text-align:center}
+.ticks,footer,.note{color:var(--muted);font-size:13px}
+.buttons{flex-wrap:wrap;gap:8px;margin-top:15px}
+button.primary,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button.primary:hover:not(:disabled),button[aria-pressed=true]:hover{background:var(--accent);color:white}
+details{font-size:14px;margin-top:20px}
 summary{cursor:pointer;font-weight:600}
-details p{font-size:14px}
-.more{border-top:1px solid var(--ink);padding:22px 0}
-h2{font:normal 31px Georgia,serif;letter-spacing:-.03em;margin:0}
-.links{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:20px 0}
-.links a{font-weight:650;padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
-.links a:after{content:"↗";color:var(--accent)}
-footer{padding:0 0 30px;font-size:14px;color:var(--dim)}
-footer a{text-decoration:underline}
-html[lang=en] [lang=zh],html[lang=zh] [lang=en]{display:none}
-@media(max-width:800px){.lab{grid-template-columns:1fr;gap:24px;padding:32px 0}.links{grid-template-columns:repeat(2,1fr)}.brand{font-size:16px}.brand svg{width:24px}nav{gap:10px;font-size:13px}nav button{padding:6px 9px}header{gap:5px;padding:16px 0}.board{max-width:560px;width:100%;justify-self:center}h1{margin:12px 0}.more .line,footer{align-items:start;flex-direction:column;gap:6px}p{font-size:16px;max-width:none}}
-@media(max-width:390px){.brand svg{display:none}.links{grid-template-columns:1fr;gap:0}}
+.board{border-radius:24px;background:var(--panel);color:var(--white);padding:clamp(24px,3vw,40px);box-shadow:0 16px 35px -22px #162e2855;min-width:0}
+.board .micro{color:var(--hi)}
+.board strong{font:normal clamp(54px,6.3vw,88px)/1.15 Georgia,serif;letter-spacing:-.045em}
+.board b{color:var(--hi);font-weight:600}
+.board .row>div:last-child{text-align:right}
+.key{font-size:14px;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid #ffffff38;padding-top:17px}
+#cups{margin:18px 0;width:100%}
+.dot:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:7px}
+#chart,.art{width:100%;margin:12px 0}
+.bars{margin:16px 0 25px}
+.track{height:12px;background:#ffffff17;border-radius:8px;margin:5px 0 15px}
+.track i{display:block;height:100%;border-radius:8px}
+.seq{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:10px 0}
+.seq i{font:500 15px/2.15 var(--mono);text-align:center;background:#ffffff18;border-radius:5px}
+.seq .off{opacity:.42;background:transparent}
+.seq .now{background:var(--hi);color:var(--panel)}
+.seq .hit{background:#8ff2be;color:#0b3535}
+.searchline{font-size:14px;color:#cfe6ff;min-height:25px}
+.searchline+.row{margin-top:24px;padding-top:21px;border-top:1px solid #ffffff33}
+#sky{width:100%;height:clamp(290px,30vw,416px)}
+#sky text{font:14px var(--mono);fill:var(--white)}
+.gates{overflow:hidden;padding:0;background:var(--panel)}
+.dispatch{padding:22px 7% 28px}
+blockquote{font:normal clamp(23px,2vw,30px)/1.45 Georgia,SimSun,serif;margin:11px 0;min-height:3em}
+.dispatch div{color:#f7e2cc;font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 30px;flex-wrap:wrap}
+.next{font-weight:650;color:var(--ink);font-size:15px;border:0;padding:0}
+[hidden]{display:none!important}
+@media(max-width:910px){.lab{gap:4%;grid-template-columns:1fr 1.2fr}.tabs button{font-size:14px}.board:not(.gates){padding:22px}button{padding:9px 11px}}
+@media(max-width:780px){main{width:min(92%,600px)}.lab{grid-template-columns:1fr;gap:24px;padding:26px 0}header{padding:15px 0}.brand{font-size:17px;gap:7px}.brand svg{width:26px}nav{font-size:13px;gap:13px}nav button{padding:5px 10px;font-size:13px}.tabs button{flex-direction:column;gap:5px;font-size:12px;padding:10px 0}.tabs button svg{width:20px;height:20px}h1,:lang(zh) h1{margin:10px 0;font-size:clamp(32px,8vw,42px)}p{font-size:15px;margin:10px 0 14px;line-height:1.65}details{margin-top:12px}.board{border-radius:18px}.board strong{font-size:52px}.board .row{font-size:14px}.key{font-size:12px;gap:8px}footer{padding-top:12px}.seq i{font-size:13px}.searchline{font-size:13px}.searchline+.row{margin-top:12px;padding-top:12px}#cups{margin:10px 0}.buttons{margin-top:11px}#sky{height:auto}.board:not(.gates){padding:18px}.next{font-size:14px}}
+@media(max-width:380px){.brand svg{display:none}.brand{font-size:15px}.tabs button{font-size:11px}.board strong{font-size:43px}.key{gap:5px}.board:not(.gates){padding:14px}}
+.board .row{gap:18px}
+.bars .row{justify-content:space-between}
+#swing{margin-top:7px}
+#sky text{paint-order:stroke;stroke:#0c1d36;stroke-width:4px}
+button#play{min-width:95px}
+.seq .off{opacity:.58}
+@media(max-width:780px){
+ body[data-scene=search] .lab,body[data-scene=orbit] .lab{gap:12px;padding-top:18px}
+ body[data-scene=search] h1,body[data-scene=orbit] h1{font-size:28px}
+ body[data-scene=search] h1 br,body[data-scene=orbit] h1 br{display:none}
+ body[data-scene=search] h1 em:before,body[data-scene=orbit] h1 em:before{content:" "}
+ body[data-scene=search] .seq{gap:3px;margin:5px 0}
+ body[data-scene=search] .seq i{line-height:1.7}
+ body[data-scene=search] .buttons{gap:5px}
+ body[data-scene=search] button:not(.tabs button){padding:7px 9px;font-size:13px}
+ body[data-scene=search] .note{margin:8px 0 0}
+ body[data-scene=orbit] .note{margin-bottom:0}
+ #play{min-width:80px!important}
+ .board #net{font-size:clamp(34px,10vw,50px)!important}
+}
 </style>
-</head>
 <body><main>
-<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M11 10 5 16 11 22M21 10 27 16 21 22M18 6 14 26" stroke="#fff8e9" stroke-width="2.4" fill="none"/></svg>Intelligent HTML UI</div>
-<nav><button id="language">中文</button><a href="https://github.com/Endercloud001/intelligent-html-ui">GitHub ↗</a></nav></header>
-<section class="lab">
-<div>
-<small><span lang="en">01 / COFFEE PRICING</span><span lang="zh">01 / 咖啡定价实验</span></small>
-<h1><span lang="en">A lower price.<br><em>How many<br>more cups?</em></span><span lang="zh">咖啡降价后，<br><em>每天要多卖几杯？</em></span></h1>
-<p lang="en">You sell 80 cups a day at ¥20 each. Each cup costs ¥7 to make. Drag the price to see how many sales would keep your profit intact.</p>
-<p lang="zh">原价 20 元，每天卖出 80 杯，每杯成本 7 元。拖动售价，看看每天至少要卖多少杯才能维持原有利润。</p>
-<div class="line"><label for="price"><span lang="en">New price per cup</span><span lang="zh">新单价</span></label><output id="value" class="price" for="price"></output></div>
-<input type="range" min="12" max="20" value="15" step=".5" id="price">
-<div class="line ticks"><span>¥12</span><span>¥20</span></div>
-<details><summary><span lang="en">Why does a ¥5 cut take 50 extra sales?</span><span lang="zh">为什么降 5 元就要多卖 50 杯？</span></summary>
-<p lang="en">Each sale contributes ¥13 toward fixed costs and profit at ¥20, but only ¥8 at ¥15. The original 80 cups contribute ¥1,040. Divide by 8 to get 130 cups. Fixed costs stay the same. This shows the sales required, not a forecast of demand.</p>
-<p lang="zh">原来每杯扣掉材料费还剩 13 元，80 杯共 1,040 元。卖 15 元时每杯只剩 8 元，凑齐 1,040 元就得卖 130 杯。这里假设固定开支不变，算的是销量门槛，实际客流仍未知。</p></details></div>
-<div class="board" aria-live="polite"><div class="line"><div><strong id="count"></strong><span lang="en">cups per day</span><span lang="zh">杯 / 天</span></div><b id="extra"></b></div>
-<svg id="cups" viewBox="0 0 400 230" aria-hidden="true">
-<defs><g id="cup"><path d="M3 7h24v6a12 12 0 0 1-24 0Z" fill="currentColor"/><path d="M25 9q13 0 4 9h-5M2 28h26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></defs>
-<g id="marks"></g></svg>
-<div class="key"><span id="base"></span><span id="delta"></span></div></div>
-</section>
-<section class="more"><div class="line"><h2><span lang="en">Try the standalone files</span><span lang="zh">打开独立示例</span></h2><span lang="en">In Chinese · Save any page to use offline</span><span lang="zh">单文件 HTML · 保存后可离线使用</span></div>
-<div class="links">
-<a href="examples/coffee.html"><span lang="en">Coffee margins</span><span lang="zh">咖啡店月利润</span></a>
-<a href="examples/binary-search.html"><span lang="en">Binary search</span><span lang="zh">二分与线性查找</span></a>
-<a href="examples/solar-system.html"><span lang="en">Earth and Mars</span><span lang="zh">地球与火星</span></a>
-<a href="examples/siege.html"><span lang="en">Two city gates</span><span lang="zh">古城的两道门</span></a></div></section>
-<footer>Intelligent HTML UI · v2.0.0 · MIT<a id="readme" href="https://github.com/Endercloud001/intelligent-html-ui#installation"><span lang="en">Install the skill ↗</span><span lang="zh">安装技能 ↗</span></a></footer>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 10 5 16 11 22M21 10 27 16 21 22M18 6 14 26" stroke="#fff8e9" stroke-width="2.4" fill="none"/></svg>Intelligent HTML UI</div>
+<nav><button id="language"></button><a href="https://github.com/Endercloud001/intelligent-html-ui">GitHub ↗</a></nav></header>
+<div class="tabs" id="tabs"></div>
+<section class="lab"><div id="copy"></div><div id="panel" class="board"></div></section>
+<footer><a id="readme"></a><button class="next" id="forward"></button></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id);
-let zh=new URLSearchParams(location.search).get('lang')==='zh';
-function render(){
-  document.documentElement.lang=zh?'zh':'en';
-  el('language').textContent=zh?'English':'中文';
-  el('readme').href='https://github.com/Endercloud001/intelligent-html-ui'+(zh?'/blob/main/README.zh-CN.md#安装':'#installation');
-  const price=Number(el('price').value), n=Math.ceil(80*(20-7)/(price-7)), extra=n-80;
-  el('count').textContent=n;
-  el('value').textContent='¥'+price;
-  el('extra').textContent=zh?'每天多卖 '+extra+' 杯':extra+' more cups per day';
-  el('base').textContent=zh?'原有 80 杯':'Original 80';
-  el('delta').textContent=zh?'新增销量 · 每个图标代表 5 杯':'Extra sales · 5 cups per icon';
-  let html='';
-  for(let i=0;i<50;i++){
-    const amount=Math.min(1,Math.max(0,n/5-i));
-    const icon='<use href="#cup"';
-    html+='<g transform="translate('+(i%10*40+2)+' '+(Math.floor(i/10)*46+4)+')">'+icon+' color="#345c52"/>';
-    if(amount)html+='<svg width="'+(amount*36)+'" height="35" overflow="hidden">'+icon+' color="'+(i<16?'#fff8e9':'#ffb389')+'"/></svg>';
-    html+='</g>';
-  }
-  el('marks').innerHTML=html;
+const ids=['pricing','profit','search','orbit','gates'];
+const sceneFromURL=()=>Math.max(0,ids.indexOf(location.hash.slice(1)));
+let scene=sceneFromURL(), zh=new URLSearchParams(location.search).get('lang')==='zh';
+const t=(en,cn)=>zh?cn:en;
+const paths=[
+'M3 8h14v5a7 7 0 0 1-14 0zM17 9h2a3 3 0 0 1 0 6h-2M8 5V2m5 3V2M2 22h18',
+'M4 3h16v19l-4-2-4 2-4-2-4 2zM8 8h8M8 12h5M8 16h8',
+'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6',
+'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M4 12C-8 27 32 6 20 9',
+'M3 21h18M5 21V10h14v11M2 10l10-7 10 7zM9 21v-4a3 3 0 0 1 6 0v4M12 3V1'];
+const icon=i=>`<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[i]}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const title=i=>t(['Coffee pricing','Monthly profit','Search','Orbits','City gates'][i],['咖啡定价','月利润','查找算法','地球与火星','古城两门'][i]);
+const button=(id,name,primary=false)=>`<button id="${id}" class="${primary?'primary':''}">${name}</button>`;
+const row=(a,b)=>`<div class="row">${a}${b}</div>`;
+const field=(id,label,min,max,step,value,unit='')=>row(`<label for="${id}">${label}</label>`,`<output id="${id}Value" for="${id}"></output>`)+
+ `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"><div class="row ticks"><span>${unit+min}</span><span>${unit+max}</span></div>`;
+function setRange(id,val,label){
+ const input=el(id);
+ input.value=val;
+ input.style.setProperty('--progress',100*(val-input.min)/(input.max-input.min)+'%');
+ el(id+'Value').textContent=label;
 }
-el('price').oninput=render;
-el('language').onclick=()=>{zh=!zh;render()};
-render();
+function layout(kind,first,last,intro,controls,visual){
+ el('copy').innerHTML=`<small>0${scene+1} / 05 &nbsp; ${kind}</small><h1>${first}<br><em>${last}</em></h1><p>${intro}</p>${controls}`;
+ el('panel').className='board '+ids[scene];
+ el('panel').innerHTML=visual;
+}
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const money=n=>(n<0?'−':'')+'¥'+fmt(Math.abs(n));
+let price=15, daily=80;
+function shop(){
+ const profit=scene===1;
+ const inputs=field('price',t('Price per cup','每杯售价'),5,20,.5,price,'¥');
+ if(!profit){
+  layout(t('PRICING','定价实验'),t('A lower price.','咖啡降价后，'),t('How many more cups?','每天要多卖几杯？'),
+   t('You sell 80 cups a day at ¥20. Each costs ¥7 to make. Change the price to see what it takes to keep the same profit.','原价 20 元，每天卖 80 杯，每杯成本 7 元。拖动售价，看看每天至少卖多少杯才能维持原来的利润。'),
+   inputs+`<details><summary>${t('Where does this number come from?','这个杯数是怎么算出来的？')}</summary><p id="math"></p></details>`,
+   `<div class="micro">${t('DAILY TARGET · CUPS','每日销量目标 · 杯')}</div>`+row('<strong id="count"></strong>','<div id="extra"></div>')+
+   `<svg id="cups" viewBox="0 0 400 222" aria-hidden="true"><defs><g id="cup"><path d="M3 7h24v6a12 12 0 0 1-24 0Z" fill="currentColor"/><path d="M25 9q13 0 4 9h-5M2 28h26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></defs><g id="marks"></g></svg>
+   <div class="key" id="legend"></div>`);
+ }else{
+  layout(t('MONTHLY PROFIT','经营测算'),t('What do you','月底能留下'),t('actually keep?','多少钱？'),
+   t('Open 26 days a month, with ¥18,000 in fixed costs and ¥7 per cup. Try the price you picked, then adjust demand.','每月营业 26 天，固定开支 18,000 元，每杯成本 7 元。这里沿用定价实验的售价，再试试不同的客流量。'),
+   inputs+field('daily',t('Cups per day','日均销量'),0,220,1,daily)+
+   '<div class="buttons">'+button('match',t('Match original profit','达到原利润'),true)+button('reset',t('Original setup','恢复原价和销量'))+'</div><div class="note" id="hint"></div>',
+   `<div class="micro">${t('MONTHLY PROFIT','月利润')}</div><strong id="net"></strong><div id="swing"></div><div class="bars" id="bars"></div><div id="threshold" class="key"></div>`);
+  el('daily').oninput=e=>{daily=+e.target.value;draw()};
+  el('reset').onclick=()=>{daily=80;price=20;draw()};
+  el('match').onclick=()=>{daily=Math.ceil(1040/(price-7));draw()};
+ }
+ el('price').oninput=e=>{price=+e.target.value;draw()};
+ function draw(){
+  setRange('price',price,money(price));
+  const margin=price-7, n=margin>0?Math.ceil(1040/margin):0;
+  if(profit){
+   const volume=daily*26, sales=price*volume, cost=7*volume, net=sales-cost-18000;
+   el('daily').max=Math.max(220,n,daily);
+   el('daily').nextElementSibling.lastElementChild.textContent=el('daily').max;
+   setRange('daily',daily,fmt(daily));
+   el('net').textContent=money(net);
+   el('net').style.fontSize=net>=100000?'clamp(36px,5vw,65px)':'';
+   el('swing').innerHTML=`<b>${net>9040?'+':''}${money(net-9040)}</b> ${t('vs. original ¥9,040','相较原月利润 9,040 元')}`;
+   const max=Math.max(sales,18000,cost);
+   el('bars').innerHTML=[[t('Revenue','营业收入'),sales,'#f7ecd8'],[t('Ingredients & packaging','材料与包装'),cost,'#ffad7e'],[t('Fixed costs','固定开支'),18000,'#c6b1f3']].map(([label,x,color])=>row('<span>'+label+'</span>','<span>'+money(x)+'</span>')+`<div class="track"><i style="width:${100*x/max}%;background:${color}"></i></div>`).join('');
+   el('match').disabled=!n;
+   el('hint').textContent=n?'':t('No volume can restore the original profit at this price.','售价不高于成本，无法靠增加销量恢复利润。');
+   el('threshold').innerHTML=t('Break-even per day','每日保本线')+'<b>'+(n?fmt(Math.ceil(18000/(26*margin)))+t(' cups',' 杯'):t('Unreachable','无法保本'))+'</b>';
+   return;
+  }
+  el('count').textContent=n?fmt(n):'—';
+  el('extra').innerHTML=n?`<b>+${fmt(n-80)} ${t('extra cups / day','杯 / 天')}</b><br>+${fmt((n-80)/80*100)}%`:t('Target unreachable','无法维持原利润');
+  el('math').textContent=n?t(`80 × (20 − 7) = ¥1,040 per day before fixed costs. Divide by ¥${margin} and round up. Fixed costs are unchanged.`,`每天需要留下 80 × (20 − 7) = 1,040 元来覆盖固定开支和利润。每杯剩 ${margin} 元，1,040 ÷ ${margin} 向上取整为 ${n} 杯。`):t('There is no positive margin left.','单杯收入已经无法超过材料成本。');
+  const scale=[5,10,20,40,50].find(u=>u*50>=n);
+  el('legend').innerHTML=n?`<span class="dot">${t('Original 80','原有 80 杯')}</span><b class="dot">${t('Extra','新增销量')}</b><span>${scale} ${t('cups per icon','杯 / 图标')}</span>`:t('At or below cost, more sales cannot recover your profit.','售价不高于成本，增加销量也无法恢复原有利润。');
+  el('marks').innerHTML=Array.from({length:50},(_,i)=>{
+   const layer=(qty,color)=>`<svg width="${Math.min(1,Math.max(0,qty/scale-i))*36}" height="35" overflow="hidden"><use href="#cup" color="${color}"/></svg>`;
+   return `<g transform="translate(${i%10*40+2} ${Math.floor(i/10)*46+4})"><use href="#cup" color="#345c52"/>${layer(n,'#ffb389')}${layer(n?80:0,'#fff8e9')}</g>`;
+  }).join('');
+ }
+ draw();
+}
+let playing=false, frame, step=1, target=24, years=1;
+const seen=new Set();
+function stop(){
+ cancelAnimationFrame(frame);
+ playing=false;
+ if(el('play'))el('play').textContent=t('▶ Play','▶ 播放');
+}
+function play(advance){
+ if(playing){stop();return}
+ playing=true;
+ el('play').textContent=t('Ⅱ Pause','Ⅱ 暂停');
+ let last=performance.now();
+ function tick(now){
+  const delta=Math.min(100,now-last);
+  last=now;
+  if(!advance(delta)){stop();el('play').textContent=t('↻ Replay','↻ 重播');return}
+  frame=requestAnimationFrame(tick);
+ }
+ frame=requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function trace(binary){
+ let l=1,r=31;
+ const path=[];
+ while(l<=r){
+  const i=binary?Math.floor((l+r)/2):l, hit=i===target;
+  if(!hit){if(i<target||!binary)l=i+1;else r=i-1}
+  path.push({l,r,i,hit});
+  if(hit)break;
+ }
+ return path;
+}
+function search(){
+ layout(t('SEARCH ALGORITHMS','查找算法'),t('One by one,','逐个找，'),t('or cut in half?','还是对半找？'),
+ t('Find a number in a sorted list from 1 to 31. Each step gives both algorithms one comparison. Try 32 to see how they prove it’s missing.','在 1 到 31 的有序数列里查找目标。每一步，两种算法各比较一次。试试 32，看看它们如何确定目标不存在。'),
+ row('<label for="num">'+t('Target','目标数字')+'</label>',`<input id="num" type="number" min="-99" max="99" value="${target}">`)+
+ '<div class="buttons">'+button('again',t('Find 24','找 24'))+button('miss',t('Try 32','试试 32'))+'</div><div class="buttons">'+button('play','',true)+button('prev',t('Back','上一步'))+button('next',t('Step','下一步'))+button('end',t('Finish','看结果'))+'</div><p class="note" id="stepInfo"></p>',
+ '<div id="boards"></div>');
+ let paths,total;
+ function draw(){
+  const valid=Number.isInteger(target)&&Math.abs(target)<=99;
+  paths=valid?[trace(false),trace(true)]:[];
+  total=valid?Math.max(...paths.map(a=>a.length)):0;
+  step=Math.max(1,Math.min(total,step));
+  el('prev').disabled=step<=1;
+  el('next').disabled=el('end').disabled=step>=total;
+  el('play').disabled=!valid;
+  el('stepInfo').textContent=valid?t(`Step ${step} of ${total} · Blue compares, green matches.`,`第 ${step} / ${total} 步 · 蓝色正在比较，绿色表示命中。`):t('Enter an integer from −99 to 99.','请输入 −99 到 99 的整数。');
+  if(!valid){el('boards').textContent=el('stepInfo').textContent;return}
+  el('boards').innerHTML=paths.map((a,j)=>{
+   const k=Math.min(a.length,step),{l,r,i,hit}=a[k-1];
+   const text=hit?t('Found','命中'):l>r?t('No candidates left','没有候选，未找到'):t(`Keep ${l}–${r}`,`保留 ${l} 至 ${r}`);
+   const cells=Array.from({length:31},(_,x)=>{
+    const n=x+1,cls=n===i?(hit?'hit':'now'):(n<l||n>r||hit)?'off':'';
+    return `<i class="${cls}">${n}</i>`;
+   }).join('');
+   return row(j?t('Binary search','二分查找'):t('Linear search','线性查找'),`<b>${k} ${t(k===1?'comparison':'comparisons','次比较')}</b>`)+
+    `<div class="seq">${cells}</div><div class="searchline">${i} ${hit?'=':i<target?'&lt;':'&gt;'} ${target} · ${text}</div>`;
+  }).join('');
+ }
+ const move=k=>{stop();step=k;draw()};
+ el('num').oninput=e=>{target=e.target.valueAsNumber;move(1)};
+ el('miss').onclick=()=>{el('num').value=target=32;move(1)};
+ el('again').onclick=()=>{el('num').value=target=24;move(1)};
+ el('prev').onclick=()=>move(step-1);
+ el('next').onclick=()=>move(step+1);
+ el('end').onclick=()=>move(total);
+ el('play').onclick=()=>{
+  if(!playing&&step>=total)move(1);
+  let elapsed=0;
+  play(dt=>{elapsed+=dt;if(elapsed>=(step<=2?1050:370)){elapsed=0;step++;draw()}return step<total});
+ };
+ stop();draw();
+}
+const marsPeriod=1.524**1.5;
+function orbit(){
+ const stars=Array.from({length:135},(_,i)=>`<circle cx="${((i*73)%461)-230}" cy="${Math.sin(i*7)*195}" r="${.35+i%5*.14}" fill="#dce7ff" opacity="${.2+i%4*.15}"/>`).join('');
+ layout(t('ORBITAL PERIODS','公转周期'),t('One Earth year.','地球转完一圈，'),t('Where’s Mars?','火星走了多远？'),
+ t('Start both planets on the same side of the Sun. Mars orbits 1.524 times farther out, taking about 1.881 Earth years per lap.','两颗行星从太阳同侧出发。火星的轨道半径是地球的 1.524 倍，绕行一圈需要约 1.881 个地球年。'),
+ field('years',t('Earth years elapsed','经过的地球年'),0,4,'any',years)+
+ '<div class="buttons">'+button('play','',true)+button('zero',t('Start','起点'))+button('earthYear',t('Earth lap','地球一圈'))+button('marsYear',t('Mars lap','火星一圈'))+'</div>'+
+ `<p class="note">${t('Circular orbits to scale. Bodies enlarged. Period in years = radius in AU raised to 1.5. Mutual gravity omitted.','圆轨道按比例绘制，星体放大。周期（年）为轨道半径（天文单位）的 1.5 次方，忽略行星间的引力。')}</p>`,
+ `<svg id="sky" viewBox="-230 -202 460 404" role="img" aria-label="${t('Earth and Mars around the Sun','地球与火星绕太阳运行')}">
+ <defs><radialGradient id="glow"><stop stop-color="#ffab48" stop-opacity=".55"/><stop offset="1" stop-color="#ffae30" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#fff6ac"/><stop offset="1" stop-color="#ffac37"/></radialGradient></defs>
+ ${stars}<circle r="76" fill="url(#glow)"/><circle r="21" fill="url(#sun)"/>
+ <path d="M26 0H200" stroke="#a3b2ca" stroke-dasharray="3 6" opacity=".5"/>
+ ${[0,1].map(i=>{
+ const r=113*(i?1.524:1),c=i?'#ffa484':'#84ddfc';
+ return `<circle r="${r}" fill="none" stroke="${c}" opacity=".28"/><circle id="arc${i}" r="${r}" fill="none" stroke="${c}" stroke-width="2.5" pathLength="1" transform="scale(1 -1)"/><g id="planet${i}"><circle r="17" fill="${c}" opacity=".15"/><circle r="${i?7:10}" fill="${c}"/><text text-anchor="middle" y="-20">${i?t('Mars','火星'):t('Earth','地球')}</text></g>`
+ }).join('')}</svg>
+ <div class="key"><span class="dot" style="color:#84ddfc" id="earth"></span><span class="dot" style="color:#ffa484" id="mars"></span></div>`);
+ function draw(){
+  setRange('years',years,years.toFixed(3));
+  [1,marsPeriod].forEach((period,i)=>{
+   const laps=years/period,r=113*(i?1.524:1),angle=-laps*2*Math.PI;
+   el('arc'+i).setAttribute('stroke-dasharray',(laps%1||Number(laps>0))+' 1');
+   el('planet'+i).setAttribute('transform',`translate(${r*Math.cos(angle)} ${r*Math.sin(angle)})`);
+   el(i?'mars':'earth').textContent=(i?t('Mars','火星'):t('Earth','地球'))+' · '+laps.toFixed(3)+t(' orbits',' 圈');
+  });
+ }
+ function seek(x){stop();years=x;draw()}
+ el('years').oninput=e=>seek(+e.target.value);
+ el('zero').onclick=()=>seek(0);
+ el('earthYear').onclick=()=>seek(1);
+ el('marsYear').onclick=()=>seek(marsPeriod);
+ el('play').onclick=()=>{
+  if(years>=4)seek(0);
+  play(dt=>{years=Math.min(4,years+dt/6000);draw();return years<4});
+ };
+ stop();draw();
+}
+let south=false,noon=false;
+function gates(){
+ layout(t('FICTIONAL SIEGE','虚构围城演练'),t('Two gates.','同一座城，'),t('Two stories.','两份军报。'),
+ t('What would you report at dawn? Switch guard posts before opening the noon dispatch. The two guards have different evidence.','如果你在清晨值守，会向城里报告什么？先换一座城门看看，再打开正午的军报。'),
+ '<div class="buttons">'+button('north',t('North gate','北门守军'))+button('south',t('South gate','南门守军'))+'</div><div class="buttons">'+button('dawn',t('Dawn','清晨'))+button('noon',t('Noon dispatch','正午军报'))+'</div><p id="question" class="note"></p>',
+ '<div id="land"></div><div class="dispatch" aria-live="polite"><span class="micro" id="stamp"></span><blockquote id="note"></blockquote><div id="gap"></div></div>');
+ function draw(){
+  [!south,south,!noon,noon].forEach((on,i)=>el(['north','south','dawn','noon'][i]).setAttribute('aria-pressed',on));
+  el('stamp').textContent=(south?t('SOUTH GATE','南门守军'):t('NORTH GATE','北门守军'))+'  /  '+(noon?t('NOON','正午'):t('DAWN','清晨'));
+  el('note').textContent=noon?t('The banners were false. No relief force was confirmed.','清晨城外的援军旗帜是假的。'):south?t('A messenger brought a single order. Withdraw.','传令兵只留下一道军令。撤退。'):t('Beyond the walls, I see the banners of our allies.','城墙外，升起了援军的旗帜。');
+  el('gap').textContent=noon?t('We still do not know why the order to retreat was given.','旗帜的真伪已经查明。撤退令为何下达，仍缺证据。'):south?t('No explanation came with the order. We have heard nothing from the north.','军令没写缘由。北门外发生了什么，我们还不知道。'):t('I recognize the colors. I cannot see who carries them.','旗号看得清，举旗的人却认不出来。');
+  el('question').textContent=noon?t('Return to dawn. Which part of the story could you have known?','回到清晨，哪句话是当时还写不出来的？'):t('Could you tell what happened at the other gate?','只凭当前的消息，你能断定另一座城门发生了什么吗？');
+  const flag=(x,y)=>`<path d="M${x} ${y}v80" stroke="#4a302b" stroke-width="3"/><path d="M${x} ${y}q20 10 46 3l-10 14 10 12q-22 6-46-4" fill="#a73520"/>`;
+  el('land').innerHTML=`<svg viewBox="0 0 600 265" aria-hidden="true">
+  <defs><linearGradient id="haze" x2="0" y2="1"><stop stop-color="${noon?'#94c1c0':'#ea966b'}"/><stop offset="1" stop-color="#fff0bc"/></linearGradient>
+  <g id="tower"><path d="M-73 0h146v-56H-73z" fill="#68362c"/><path d="M-62-10H62v-36H-62z" fill="#ffcb80"/>
+  ${Array.from({length:9},(_,i)=>`<path d="M${-60+15*i} -8v-42" stroke="#522c29" stroke-width="6"/>`).join('')}
+  <path d="M-110-72Q-64-54-15-97L0-110 15-97Q64-54 110-72L88-50H-88Z" fill="#312627"/><path d="M-94-62H94" stroke="#c55c35" stroke-width="5"/></g></defs>
+  <rect width="600" height="265" fill="url(#haze)"/><circle cx="${south?428:148}" cy="${noon?58:117}" r="44" fill="#fff1c1"/>
+  <path d="M0 92L68 130 122 104 214 169 291 82 400 156 504 110 600 73V260H0" fill="#975b48" opacity=".34"/>
+  <path d="M0 176Q110 100 225 183T460 159L600 120V265H0" fill="#8a5242"/>
+  <g transform="translate(${south?204:374} 186)"><use href="#tower"/><use href="#tower" transform="translate(0 -71) scale(.72)"/></g>
+  ${!south?flag(61,121)+flag(124,137)+flag(179,112):''}
+  <path d="M0 197H600V265H0" fill="#462721"/>
+  ${Array.from({length:17},(_,i)=>`<rect x="${i*37}" y="180" width="25" height="21" fill="#462721"/>`).join('')}
+  <path d="M0 203H600M0 211H600" stroke="#925039" stroke-width="3"/>
+  <path d="M${south?169:339} 265v-16a35 35 0 0 1 70 0v16" fill="#211b1d"/>
+  <path d="M40 59q11-1 16 7 3-8 17-10M93 39q7-1 13 5 6-8 15-8" stroke="#633a2c" stroke-width="2" fill="none"/>
+  </svg>`;
+ }
+ el('north').onclick=()=>{south=false;draw()};
+ el('south').onclick=()=>{south=true;draw()};
+ el('noon').onclick=()=>{noon=true;draw()};
+ el('dawn').onclick=()=>{noon=false;draw()};
+ draw();
+}
+function show(auto=false){
+ stop();
+ document.documentElement.lang=zh?'zh':'en';
+ document.body.dataset.scene=ids[scene];
+ document.title=title(scene)+' · Intelligent HTML UI';
+ el('language').textContent=t('中文','English');
+ el('tabs').setAttribute('role','group');
+ el('tabs').setAttribute('aria-label',t('Experiments','实验切换'));
+ el('readme').href='https://github.com/Endercloud001/intelligent-html-ui'+t('#installation','/blob/main/README.zh-CN.md#安装');
+ el('readme').textContent=t('Install the skill ↗','安装技能 ↗');
+ el('forward').textContent=t('Next · ','下一项 · ')+title((scene+1)%5)+' →';
+ ids.forEach((id,i)=>{
+  const btn=el('tab-'+id);
+  btn.innerHTML=icon(i)+title(i);
+  if(i===scene)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current');
+ });
+ [shop,shop,search,orbit,gates][scene]();
+ if(auto&&!seen.has(scene)&&el('play')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden){
+  if(scene===3)el('zero').click();
+  el('play').click();
+ }
+ seen.add(scene);
+}
+function navigate(i){
+ if(i===scene)return;
+ location.hash=ids[i];
+}
+ids.forEach((id,i)=>{
+ const btn=document.createElement('button');
+ btn.id='tab-'+id;
+ btn.onclick=()=>navigate(i);
+ el('tabs').appendChild(btn);
+});
+addEventListener('hashchange',()=>{scene=sceneFromURL();show(true)});
+el('forward').onclick=()=>{navigate((scene+1)%5);window.scrollTo(0,0)};
+el('language').onclick=()=>{
+ zh=!zh;
+ const url=new URL(location.href);
+ url.searchParams.set('lang',zh?'zh':'en');
+ if(location.protocol!=='file:')history.replaceState(null,'',url);
+ show();
+};
+show(true);
 </script>
 </body></html>

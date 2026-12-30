@@ -1,10 +1,9 @@
 """Behavior checks for the public examples. Run with scripts/verify.py."""
-from pathlib import Path
 from urllib.parse import urlsplit
 
 
 def check(page):
-    name = Path(urlsplit(page.url).path).name or "index.html"
+    name = urlsplit(page.url).path.split("/")[-1] or "index.html"
     if name == "index.html":
         assert page.inner_text("#count") == "130"
         page.fill("#price", "12")
@@ -14,6 +13,40 @@ def check(page):
         assert "128" in page.inner_text("#extra")
         page.fill("#price", "20")
         assert page.inner_text("#count") == "80"
+        # The price carries across views. Demand stays independently editable.
+        page.fill("#price", "15")
+        page.click("#tab-profit")
+        assert page.inner_text("#net") == "−¥1,360"
+        page.click("#match")
+        assert page.input_value("#daily") == "130"
+        assert page.inner_text("#net") == "¥9,040"
+        page.fill("#price", "7")
+        assert page.is_disabled("#match")
+        page.click("#tab-pricing")
+        assert page.inner_text("#count") == "—"
+        page.click("#tab-search")
+        page.click("#again")
+        page.click("#end")
+        def comparisons():
+            return [int(label.split()[0]) for label in page.locator("#boards b").all_inner_texts()]
+
+        assert comparisons() == [24, 2]
+        page.click("#miss")
+        page.click("#end")
+        assert comparisons() == [31, 5]
+        page.click("#tab-orbit")
+        page.click("#marsYear")
+        assert "1.881" in page.inner_text("#earth")
+        assert "1.000" in page.inner_text("#mars")
+        page.click("#tab-gates")
+        page.click("#south")
+        original = page.inner_text("#note")
+        page.click("#noon")
+        assert original != page.inner_text("#note")
+        page.click("#dawn")
+        assert original == page.inner_text("#note")
+        page.click("#forward")
+        assert page.inner_text("#count") == "—"
     elif name == "coffee.html":
         for cents in range(500, 2001, 50):
             page.fill("#price", str(cents / 100))

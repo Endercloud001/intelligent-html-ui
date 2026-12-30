@@ -30,16 +30,21 @@ git clone --depth 1 https://github.com/Endercloud001/intelligent-html-ui.git .ag
 
 简单通知可以保持静态，审批演练可以复用原来的流程图，轨道实验则可以直接拖动时间。打开成品只需要浏览器，无需构建或安装运行库。
 
-## 独立示例
+## 一个文件，五个实验
 
-[展示页](https://endercloud001.github.io/intelligent-html-ui/?lang=zh) 支持中英文切换。下面四个中文示例都可以单独保存。
+[打开中文演示](https://endercloud001.github.io/intelligent-html-ui/?lang=zh)，或下载 [index.html](index.html) 后离线打开。五个场景在同一页内切换，切换语言时保留输入。下列链接可以直接打开指定场景，使用默认参数。
 
-| 打开示例 | 试一试 |
+| 场景 | 试一试 |
 | --- | --- |
-| [咖啡定价](https://endercloud001.github.io/intelligent-html-ui/examples/coffee.html) | 将售价降到 7 元。为什么卖再多也赚不回原来的利润？ |
-| [二分与线性查找](https://endercloud001.github.io/intelligent-html-ui/examples/binary-search.html) | 在 1 至 31 中查找 24，再试一个不存在的 32。 |
-| [地球与火星](https://endercloud001.github.io/intelligent-html-ui/examples/solar-system.html) | 让火星绕完一圈，观察地球的位置。 |
-| [古城的两道门](https://endercloud001.github.io/intelligent-html-ui/examples/siege.html) | 在虚构的围城情境中切换哨位，先读清晨的消息，再看正午的军报。 |
+| [咖啡定价](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#pricing) | 把单价从 20 元降到 15 元，看看图中多出来多少杯咖啡。 |
+| [咖啡店月利润](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#profit) | 沿用刚刚的售价，比较日销 80 杯与 130 杯时的月利润。 |
+| [二分与线性查找](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#search) | 在二分查找命中 24 时暂停，看看线性查找还差多少步，再试试 32。 |
+| [地球与火星](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#orbit) | 观察两条轨道的运动轨迹，再跳到火星恰好绕完一圈的时刻。 |
+| [古城的两道门](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#gates) | 在虚构的围城情境中，先对照两座城门的清晨消息，再手动揭晓正午军报。 |
+
+查找与轨道场景首次进入时自动演示一次，支持暂停、续播和重播。手动调整、切换场景或让标签页进入后台都会暂停播放。开启系统“减少动态效果”后可手动播放。定价与月利润共享售价，模拟结果只说明达到目标需要的销量，实际客流仍未知。
+
+[原有中文独立示例](examples/) 保留用于旧链接和独立测试。
 
 ## 验证页面
 

@@ -28,16 +28,21 @@ Ask your agent to create a page or enhance one you already have.
 
 The agent starts with the relationship to explore. It can leave a simple notice static, reuse an existing diagram, or create a new simulation. The reader needs only a browser. No build step or runtime package is required.
 
-## Examples
+## Five experiments in one file
 
-The [landing page](https://endercloud001.github.io/intelligent-html-ui/) switches between English and Chinese. These standalone examples are in Chinese.
+[Open the bilingual demo](https://endercloud001.github.io/intelligent-html-ui/) or download [index.html](index.html) and open it offline. All five views share a page. Changing the language preserves your inputs. Each link below opens a specific view with its default values.
 
-| Open a page | Try this |
+| Experiment | What to try |
 | --- | --- |
-| [Coffee pricing](https://endercloud001.github.io/intelligent-html-ui/examples/coffee.html) | Compare ¥15 with ¥7. At cost, even unlimited volume cannot recover the old profit. |
-| [Binary search](https://endercloud001.github.io/intelligent-html-ui/examples/binary-search.html) | Find 24, then try 32 in a list ending at 31. |
-| [Earth and Mars](https://endercloud001.github.io/intelligent-html-ui/examples/solar-system.html) | Move forward one Martian year and look at Earth's position. |
-| [Two city gates](https://endercloud001.github.io/intelligent-html-ui/examples/siege.html) | Switch viewpoints before revealing the noon dispatch in this fictional siege. |
+| [Coffee pricing](https://endercloud001.github.io/intelligent-html-ui/#pricing) | Drag the price from ¥20 to ¥15. Count the extra cups needed to preserve profit. |
+| [Monthly profit](https://endercloud001.github.io/intelligent-html-ui/#profit) | Keep that price and change demand. Compare 80 cups a day with 130. |
+| [Linear vs. binary search](https://endercloud001.github.io/intelligent-html-ui/#search) | Pause when binary search finds 24. Step through the remaining linear comparisons, then try 32. |
+| [Earth and Mars](https://endercloud001.github.io/intelligent-html-ui/#orbit) | Follow the orbital trails, then jump to one Martian year. |
+| [Two city gates](https://endercloud001.github.io/intelligent-html-ui/#gates) | Compare dawn reports before revealing the noon dispatch in a fictional siege. |
+
+Search and orbits play once on first entry. Pause, resume or replay with the playback control. Manual changes, switching views or hiding the tab pause playback. With reduced motion enabled, start playback manually. The pricing and profit views share a price, but the experiment makes no prediction about actual demand.
+
+The [original Chinese examples](examples/) remain available as separate files for existing links and tests.
 
 ## Verify a page
 
