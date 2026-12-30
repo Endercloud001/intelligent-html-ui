@@ -17,6 +17,12 @@ def check(page):
         page.fill("#price", "15")
         page.click("#tab-profit")
         assert page.inner_text("#net") == "−¥1,360"
+        assert page.get_attribute("#panel", "data-state") == "loss"
+        page.fill("#price", "16.5")
+        assert page.inner_text("#net") == "¥1,760"
+        assert page.get_attribute("#panel", "data-state") == "gain"
+        assert "73" in page.inner_text("#threshold")
+        page.fill("#price", "15")
         page.click("#match")
         assert page.input_value("#daily") == "130"
         assert page.inner_text("#net") == "¥9,040"
@@ -38,13 +44,21 @@ def check(page):
         page.click("#marsYear")
         assert "1.881" in page.inner_text("#earth")
         assert "1.000" in page.inner_text("#mars")
-        page.click("#tab-gates")
-        page.click("#south")
-        original = page.inner_text("#note")
-        page.click("#noon")
-        assert original != page.inner_text("#note")
-        page.click("#dawn")
-        assert original == page.inner_text("#note")
+        page.click("#tab-traffic")
+        for mode, minutes, link in [("closed", "65", "0"), ("open", "80", "4,000"),
+                                    ("plan", "64.69", "500")]:
+            page.click("#" + mode)
+            assert page.inner_text("#time").split()[0] == minutes
+            assert link + " / 4,000" in page.inner_text("#split")
+        page.click("#open")
+        page.fill("#demand", "2000")
+        assert page.inner_text("#time").startswith("40 ")
+        page.fill("#demand", "6000")
+        assert page.inner_text("#time").startswith("90 ")
+        assert "3,000 / 6,000" in page.inner_text("#split")
+        paused = page.locator("#panel").get_attribute("class")
+        page.click("#flowToggle")
+        assert page.locator("#panel").get_attribute("class") != paused
         page.click("#forward")
         assert page.inner_text("#count") == "—"
     elif name == "coffee.html":

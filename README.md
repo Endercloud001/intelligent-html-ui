@@ -35,14 +35,20 @@ The agent starts with the relationship to explore. It can leave a simple notice 
 | Experiment | What to try |
 | --- | --- |
 | [Coffee pricing](https://endercloud001.github.io/intelligent-html-ui/#pricing) | Drag the price from ¥20 to ¥15. Count the extra cups needed to preserve profit. |
-| [Monthly profit](https://endercloud001.github.io/intelligent-html-ui/#profit) | Keep that price and change demand. Compare 80 cups a day with 130. |
+| [Monthly profit](https://endercloud001.github.io/intelligent-html-ui/#profit) | Try ¥16.50 and 80 cups a day. The shop earns ¥1,760 per month and sells seven cups a day above break-even. |
 | [Linear vs. binary search](https://endercloud001.github.io/intelligent-html-ui/#search) | Pause when binary search finds 24. Step through the remaining linear comparisons, then try 32. |
 | [Earth and Mars](https://endercloud001.github.io/intelligent-html-ui/#orbit) | Follow the orbital trails, then jump to one Martian year. |
-| [Two city gates](https://endercloud001.github.io/intelligent-html-ui/#gates) | Compare dawn reports before revealing the noon dispatch in a fictional siege. |
+| [City traffic](https://endercloud001.github.io/intelligent-html-ui/#traffic) | Compare a closed shortcut, free route choice and coordinated routing at 4,000 cars. Try 2,000 and see what changes. |
 
 Search and orbits play once on first entry. Pause, resume or replay with the playback control. Manual changes, switching views or hiding the tab pause playback. With reduced motion enabled, start playback manually. The pricing and profit views share a price, but the experiment makes no prediction about actual demand.
 
-The [original Chinese examples](examples/) remain available as separate files for existing links and tests.
+### How can a shortcut slow everyone down?
+
+In this simplified model of Braess’s paradox, 4,000 drivers split evenly across two routes take 65 minutes each. After the zero-minute link opens, everyone takes the same path and spends 40 minutes on each congested segment. Coordinating routes sends only 500 cars over the link and brings the mean down to about 64.69 minutes. These numbers follow the model’s specific travel-time assumptions.
+
+[![Four thousand drivers take the shortcut for an 80-minute trip](assets/traffic-en.png)](https://endercloud001.github.io/intelligent-html-ui/#traffic)
+
+Moving marks indicate direction and line width shows volume. Pause the flow at any time. Reduced motion starts it paused. [Preview the redesigned monthly statement](assets/profit-en.png) · [Original standalone examples](examples/)
 
 ## Verify a page
 

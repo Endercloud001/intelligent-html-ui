@@ -37,14 +37,20 @@ git clone --depth 1 https://github.com/Endercloud001/intelligent-html-ui.git .ag
 | 场景 | 试一试 |
 | --- | --- |
 | [咖啡定价](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#pricing) | 把单价从 20 元降到 15 元，看看图中多出来多少杯咖啡。 |
-| [咖啡店月利润](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#profit) | 沿用刚刚的售价，比较日销 80 杯与 130 杯时的月利润。 |
+| [咖啡店月利润](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#profit) | 设置单价 16.5 元、日销 80 杯。月利润为 1,760 元，每天比保本线多卖 7 杯。 |
 | [二分与线性查找](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#search) | 在二分查找命中 24 时暂停，看看线性查找还差多少步，再试试 32。 |
 | [地球与火星](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#orbit) | 观察两条轨道的运动轨迹，再跳到火星恰好绕完一圈的时刻。 |
-| [古城的两道门](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#gates) | 在虚构的围城情境中，先对照两座城门的清晨消息，再手动揭晓正午军报。 |
+| [城市路网](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#traffic) | 让 4,000 辆车从 A 到 B，比较关闭近路、自由选路和统一调度。再把车流降到 2,000 辆，看看结论是否反转。 |
 
 查找与轨道场景首次进入时自动演示一次，支持暂停、续播和重播。手动调整、切换场景或让标签页进入后台都会暂停播放。开启系统“减少动态效果”后可手动播放。定价与月利润共享售价，模拟结果只说明达到目标需要的销量，实际客流仍未知。
 
-[原有中文独立示例](examples/) 保留用于旧链接和独立测试。
+### 近路为什么会让人迟到？
+
+在这个简化的布雷斯悖论模型中，4,000 辆车均分两条原路时，每人用时 65 分钟。开放零耗时近路后，所有人都选了同一条路径，两段拥堵路各耗时 40 分钟。统一调度只让 500 辆车走近路，平均用时降至约 64.69 分钟。这个结果只适用于给定的路段耗时规则。
+
+[![城市路网中 4,000 辆车自由选路，平均通行时间为 80 分钟](assets/traffic-zh.png)](https://endercloud001.github.io/intelligent-html-ui/?lang=zh#traffic)
+
+流动标记表示车流方向，线宽表示车流量。可以暂停车流，开启系统“减少动态效果”时默认静止。[查看改版后的月利润账单](assets/profit-zh.png) · [旧版独立示例](examples/)
 
 ## 验证页面
 

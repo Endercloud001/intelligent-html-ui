@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intelligent HTML UI · Interactive examples</title>
-<meta name="description" content="Try a coffee pricing experiment, step through binary search, or trace the orbit of Mars. Single-file interactive HTML examples.">
+<meta name="description" content="Try a coffee pricing experiment, step through binary search, trace Mars or reroute city traffic. Single-file interactive HTML examples.">
 <style>
 :root{--paper:#f8f6ef;--ink:#143c34;--muted:#526960;--accent:#b64120;--line:#d5d9ce;--panel:#103e35;--hi:#ffb48e;--white:#fffaf0;--mono:ui-monospace,Consolas,monospace}
-body[data-scene=profit]{--panel:#48291f;--hi:#ffcb8b}
+body[data-scene=profit]{--panel:#fffefa;--accent:#166555}
 body[data-scene=search]{--accent:#245abb;--panel:#112e58;--hi:#95dbff;--ink:#122e54;--paper:#f3f7fa}
 body[data-scene=orbit]{--accent:#295ba0;--panel:#0c1d36;--hi:#9bdefa;--ink:#152c4c;--paper:#f2f5f8}
-body[data-scene=gates]{--accent:#a63522;--panel:#472621;--hi:#f6bc79;--ink:#40211b;--paper:#f9f2e5}
+body[data-scene=traffic]{--accent:#026d6b;--ink:#123844;--paper:#f3f8f7}
 *{box-sizing:border-box}
 body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 main{width:min(1210px,91%);margin:auto}
@@ -73,16 +73,40 @@ summary{cursor:pointer;font-weight:600}
 .searchline+.row{margin-top:24px;padding-top:21px;border-top:1px solid #ffffff33}
 #sky{width:100%;height:clamp(290px,30vw,416px)}
 #sky text{font:14px var(--mono);fill:var(--white)}
-.gates{overflow:hidden;padding:0;background:var(--panel)}
-.dispatch{padding:22px 7% 28px}
-blockquote{font:normal clamp(23px,2vw,30px)/1.45 Georgia,SimSun,serif;margin:11px 0;min-height:3em}
-.dispatch div{color:#f7e2cc;font-size:15px}
+.profit{--hi:#226459;--tone:#116551;--wash:#def5e9;color:var(--ink);border:1px solid #d3dfd5;box-shadow:0 18px 42px -26px #143c3440}
+.profit[data-state=loss]{--tone:#aa3925;--wash:#fce8de}
+.profit[data-state=flat]{--tone:#4a5d57;--wash:#eef2ef}
+.profit #net{font-family:system-ui,sans-serif;font-size:clamp(45px,5vw,72px);font-weight:650;display:block;line-height:1.2;letter-spacing:-.05em;margin-top:5px}
+#balance{color:var(--tone);background:var(--wash);border-radius:25px;padding:4px 13px;font-weight:650;font-size:14px}
+#swing{color:var(--muted);font-size:14px}
+.profit .bars{border-top:1px dashed #cbd8cf;margin:23px 0;padding-top:19px;font-size:15px}
+.profit .track{height:7px;background:#edf1ee;margin:7px 0 16px}
+.profit .row span:last-child{font-weight:650}
+.profit .key{border-top-color:#dce5df;font-size:15px}
+#threshold b{font-size:19px}
+.traffic{background:radial-gradient(ellipse at 48% 38%,#203e51,#102332 70%);--hi:#76e2ca}
+.traffic #time{font:600 clamp(39px,4vw,56px)/1.3 system-ui;letter-spacing:-.04em}
+#deltaTime{color:#ffb690;font-weight:650;text-align:right}
+#network{margin:10px 0 16px}
+#network svg{width:100%}
+.road-flow{animation:drive 1.25s linear infinite}
+@keyframes drive{to{stroke-dashoffset:-30}}
+.traffic.paused .road-flow{animation-play-state:paused}
+.traffic .key{justify-content:space-between;gap:9px}
+#flowToggle{border-color:#8195a2;color:#fff;font-size:13px;min-height:36px;padding:7px 12px}
+#flowToggle:hover{background:#ffffff1c}
+#flowToggle:focus-visible{outline-color:#76e2ca}
+#explanation{font-size:15px;line-height:1.65;margin:17px 0 0;min-height:3.3em}
+#choices{display:flex;gap:6px;padding:5px;background:#e0eae9;border-radius:14px;margin-top:15px}
+#choices button{flex:1;font-size:14px;padding:9px 5px;border:0}
+#choices button[aria-pressed=true]{background:#154d51}
+@media(max-width:460px){.traffic .key{font-size:13px}.traffic #deltaTime{font-size:13px}.profit .bars{font-size:14px}#choices button{font-size:13px}.traffic #time{font-size:34px}}
 footer{border-top:1px solid var(--line);padding:24px 0 30px;flex-wrap:wrap}
 .next{font-weight:650;color:var(--ink);font-size:15px;border:0;padding:0}
 [hidden]{display:none!important}
-@media(max-width:910px){.lab{gap:4%;grid-template-columns:1fr 1.2fr}.tabs button{font-size:14px}.board:not(.gates){padding:22px}button{padding:9px 11px}}
-@media(max-width:780px){main{width:min(92%,600px)}.lab{grid-template-columns:1fr;gap:24px;padding:26px 0}header{padding:15px 0}.brand{font-size:17px;gap:7px}.brand svg{width:26px}nav{font-size:13px;gap:13px}nav button{padding:5px 10px;font-size:13px}.tabs button{flex-direction:column;gap:5px;font-size:12px;padding:10px 0}.tabs button svg{width:20px;height:20px}h1,:lang(zh) h1{margin:10px 0;font-size:clamp(32px,8vw,42px)}p{font-size:15px;margin:10px 0 14px;line-height:1.65}details{margin-top:12px}.board{border-radius:18px}.board strong{font-size:52px}.board .row{font-size:14px}.key{font-size:12px;gap:8px}footer{padding-top:12px}.seq i{font-size:13px}.searchline{font-size:13px}.searchline+.row{margin-top:12px;padding-top:12px}#cups{margin:10px 0}.buttons{margin-top:11px}#sky{height:auto}.board:not(.gates){padding:18px}.next{font-size:14px}}
-@media(max-width:380px){.brand svg{display:none}.brand{font-size:15px}.tabs button{font-size:11px}.board strong{font-size:43px}.key{gap:5px}.board:not(.gates){padding:14px}}
+@media(max-width:910px){.lab{gap:4%;grid-template-columns:1fr 1.2fr}.tabs button{font-size:14px}.board{padding:22px}button{padding:9px 11px}}
+@media(max-width:780px){main{width:min(92%,600px)}.lab{grid-template-columns:1fr;gap:24px;padding:26px 0}header{padding:15px 0}.brand{font-size:17px;gap:7px}.brand svg{width:26px}nav{font-size:13px;gap:13px}nav button{padding:5px 10px;font-size:13px}.tabs button{flex-direction:column;gap:5px;font-size:12px;padding:10px 0}.tabs button svg{width:20px;height:20px}h1,:lang(zh) h1{margin:10px 0;font-size:clamp(32px,8vw,42px)}p{font-size:15px;margin:10px 0 14px;line-height:1.65}details{margin-top:12px}.board{border-radius:18px}.board strong{font-size:52px}.board .row{font-size:14px}.key{font-size:12px;gap:8px}footer{padding-top:12px}.seq i{font-size:13px}.searchline{font-size:13px}.searchline+.row{margin-top:12px;padding-top:12px}#cups{margin:10px 0}.buttons{margin-top:11px}#sky{height:auto}.board{padding:18px}.next{font-size:14px}}
+@media(max-width:380px){.brand svg{display:none}.brand{font-size:15px}.tabs button{font-size:11px}.board strong{font-size:43px}.key{gap:5px}.board{padding:14px}}
 .board .row{gap:18px}
 .bars .row{justify-content:space-between}
 #swing{margin-top:7px}
@@ -103,6 +127,8 @@ button#play{min-width:95px}
  #play{min-width:80px!important}
  .board #net{font-size:clamp(34px,10vw,50px)!important}
 }
+.tabs .short{display:none}
+@media(max-width:780px){.tabs .long{display:none}.tabs .short{display:inline}}
 </style>
 <body><main>
 <header><div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 10 5 16 11 22M21 10 27 16 21 22M18 6 14 26" stroke="#fff8e9" stroke-width="2.4" fill="none"/></svg>Intelligent HTML UI</div>
@@ -113,8 +139,8 @@ button#play{min-width:95px}
 </main>
 <script>
 const el=id=>document.getElementById(id);
-const ids=['pricing','profit','search','orbit','gates'];
-const sceneFromURL=()=>Math.max(0,ids.indexOf(location.hash.slice(1)));
+const ids=['pricing','profit','search','orbit','traffic'];
+const sceneFromURL=()=>location.hash==='#gates'?4:Math.max(0,ids.indexOf(location.hash.slice(1)));
 let scene=sceneFromURL(), zh=new URLSearchParams(location.search).get('lang')==='zh';
 const t=(en,cn)=>zh?cn:en;
 const paths=[
@@ -122,9 +148,9 @@ const paths=[
 'M4 3h16v19l-4-2-4 2-4-2-4 2zM8 8h8M8 12h5M8 16h8',
 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6',
 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M4 12C-8 27 32 6 20 9',
-'M3 21h18M5 21V10h14v11M2 10l10-7 10 7zM9 21v-4a3 3 0 0 1 6 0v4M12 3V1'];
+'M3 10V6q0-2 2-2h14q2 0 2 2v4M3 14v4q0 2 2 2h14q2 0 2-2v-4M12 4v16M9 12l3 3 3-3M1 10h4v4H1zM19 10h4v4h-4z'];
 const icon=i=>`<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[i]}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const title=i=>t(['Coffee pricing','Monthly profit','Search','Orbits','City gates'][i],['咖啡定价','月利润','查找算法','地球与火星','古城两门'][i]);
+const title=i=>t(['Coffee pricing','Monthly profit','Search','Orbits','Traffic'][i],['咖啡定价','月利润','查找算法','地球与火星','城市路网'][i]);
 const button=(id,name,primary=false)=>`<button id="${id}" class="${primary?'primary':''}">${name}</button>`;
 const row=(a,b)=>`<div class="row">${a}${b}</div>`;
 const field=(id,label,min,max,step,value,unit='')=>row(`<label for="${id}">${label}</label>`,`<output id="${id}Value" for="${id}"></output>`)+
@@ -158,7 +184,7 @@ function shop(){
    t('Open 26 days a month, with ¥18,000 in fixed costs and ¥7 per cup. Try the price you picked, then adjust demand.','每月营业 26 天，固定开支 18,000 元，每杯成本 7 元。这里沿用定价实验的售价，再试试不同的客流量。'),
    inputs+field('daily',t('Cups per day','日均销量'),0,220,1,daily)+
    '<div class="buttons">'+button('match',t('Match original profit','达到原利润'),true)+button('reset',t('Original setup','恢复原价和销量'))+'</div><div class="note" id="hint"></div>',
-   `<div class="micro">${t('MONTHLY PROFIT','月利润')}</div><strong id="net"></strong><div id="swing"></div><div class="bars" id="bars"></div><div id="threshold" class="key"></div>`);
+   `<div class="row"><div class="micro">${t('MONTHLY PROFIT','月利润')}</div><span id="balance"></span></div><strong id="net"></strong><div id="swing"></div><div class="bars" id="bars"></div><div id="threshold" class="key"></div>`);
   el('daily').oninput=e=>{daily=+e.target.value;draw()};
   el('reset').onclick=()=>{daily=80;price=20;draw()};
   el('match').onclick=()=>{daily=Math.ceil(1040/(price-7));draw()};
@@ -173,13 +199,21 @@ function shop(){
    el('daily').nextElementSibling.lastElementChild.textContent=el('daily').max;
    setRange('daily',daily,fmt(daily));
    el('net').textContent=money(net);
+   el('panel').dataset.state=net>0?'gain':net<0?'loss':'flat';
+   el('balance').textContent=net>0?t('Profit','盈利'):net<0?t('Loss','亏损'):t('Break-even','保本');
    el('net').style.fontSize=net>=100000?'clamp(36px,5vw,65px)':'';
-   el('swing').innerHTML=`<b>${net>9040?'+':''}${money(net-9040)}</b> ${t('vs. original ¥9,040','相较原月利润 9,040 元')}`;
+   const diff=net-9040;
+   el('swing').innerHTML=diff===0?t('Matches the original ¥9,040','与原月利润 ¥9,040 持平'):
+    t(`<b>${money(Math.abs(diff))}</b> ${diff>0?'above':'below'} the original ¥9,040`,
+      `比原月利润 ¥9,040 ${diff>0?'多':'少'} <b>${money(Math.abs(diff))}</b>`);
    const max=Math.max(sales,18000,cost);
-   el('bars').innerHTML=[[t('Revenue','营业收入'),sales,'#f7ecd8'],[t('Ingredients & packaging','材料与包装'),cost,'#ffad7e'],[t('Fixed costs','固定开支'),18000,'#c6b1f3']].map(([label,x,color])=>row('<span>'+label+'</span>','<span>'+money(x)+'</span>')+`<div class="track"><i style="width:${100*x/max}%;background:${color}"></i></div>`).join('');
+   el('bars').innerHTML=[[t('Revenue','营业收入'),sales,'#176653'],[t('Ingredients & packaging','材料与包装'),cost,'#81ae9a'],[t('Fixed costs','固定开支'),18000,'#b7cbbb']].map(([label,x,color])=>row('<span>'+label+'</span>','<span>'+money(x)+'</span>')+`<div class="track"><i style="width:${100*x/max}%;background:${color}"></i></div>`).join('');
    el('match').disabled=!n;
    el('hint').textContent=n?'':t('No volume can restore the original profit at this price.','售价不高于成本，无法靠增加销量恢复利润。');
-   el('threshold').innerHTML=t('Break-even per day','每日保本线')+'<b>'+(n?fmt(Math.ceil(18000/(26*margin)))+t(' cups',' 杯'):t('Unreachable','无法保本'))+'</b>';
+   const minimum=margin>0?Math.ceil(18000/(26*margin)):0;
+   const gap=daily-minimum;
+   const status=gap<0?t('short by ','还差 '):t('above by ','超出 ');
+   el('threshold').innerHTML='<span>'+t('Break-even per day','每日保本线')+(minimum?' · '+fmt(minimum)+t(' cups',' 杯'):'')+'</span><b>'+(minimum?(gap?status+fmt(Math.abs(gap))+t(' cups',' 杯'):t('At threshold','达到保本线')):t('Unreachable','无法保本'))+'</b>';
    return;
   }
   el('count').textContent=n?fmt(n):'—';
@@ -306,41 +340,92 @@ function orbit(){
  };
  stop();draw();
 }
-let south=false,noon=false;
-function gates(){
- layout(t('FICTIONAL SIEGE','虚构围城演练'),t('Two gates.','同一座城，'),t('Two stories.','两份军报。'),
- t('What would you report at dawn? Switch guard posts before opening the noon dispatch. The two guards have different evidence.','如果你在清晨值守，会向城里报告什么？先换一座城门看看，再打开正午的军报。'),
- '<div class="buttons">'+button('north',t('North gate','北门守军'))+button('south',t('South gate','南门守军'))+'</div><div class="buttons">'+button('dawn',t('Dawn','清晨'))+button('noon',t('Noon dispatch','正午军报'))+'</div><p id="question" class="note"></p>',
- '<div id="land"></div><div class="dispatch" aria-live="polite"><span class="micro" id="stamp"></span><blockquote id="note"></blockquote><div id="gap"></div></div>');
+let vehicles=4000, routing='open';
+let flowPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// With symmetric outer routes, half the non-link demand uses each.
+// At equilibrium, a shared edge reaches 45 min. For the social optimum
+// its marginal time (twice the average) reaches that same 45 min.
+function commute(n,mode){
+ const limit=mode==='open'?9000:mode==='plan'?4500:0;
+ const link=Math.min(n,Math.max(0,limit-n));
+ const fixed=(n-link)/2, shared=fixed+link;
+ const minutes=shared/100;
+ return {link,fixed,shared,minutes,mean:(2*shared*minutes+2*fixed*45)/n};
+}
+
+function traffic(){
+ layout(t('TRAFFIC LAB','城市路网实验'),t('A shortcut','多修一条近路，'),t('that slows us down?','反而更堵？'),
+ t('Two routes connect A to B. Open the one-way link from C to D, then compare individual choices with a plan that minimizes total travel time.',
+ '从 A 到 B 原有两条路。开放 C 到 D 的单向近路，先让每位司机自己选最快的路线，再试试让所有人的总耗时最短。'),
+ field('demand',t('Cars leaving A','出发车辆'),1000,6000,100,vehicles)+
+ '<div id="choices">'+button('closed',t('No link','关闭近路'))+button('open',t('Free choice','自由选路'))+button('plan',t('Coordinated','统一调度'))+'</div>'+
+ '<p id="explanation" aria-live="polite"></p>'+
+ `<details><summary>${t('How are times calculated?','时间和车流怎么算？')}</summary><p>${t(
+ 'In this simplified model, A–C and D–B each take one minute per 100 cars using that road. A–D and C–B always take 45 minutes. C–D takes zero. Drivers in free choice reach a split where switching alone cannot save time. Coordination minimizes the sum of travel times. The moving marks show direction only.',
+ '这是简化的布雷斯悖论模型。A–C、D–B 两段各自的用时等于该段车数除以 100，单位为分钟。A–D、C–B 各固定 45 分钟。C–D 用时设为零。自由选路时，车流达到单个司机改道也无法更快的状态。统一调度则让总用时最少。流动标记只表示方向。')}</p></details>`,
+ '<div class="micro">'+t('MEAN TRAVEL TIME','平均通行时间')+'</div>'+
+ row('<strong id="time"></strong>','<div id="deltaTime"></div>')+
+ '<div id="network"></div><div class="key"><span id="split"></span>'+button('flowToggle','')+'</div>');
+ const modes=['closed','open','plan'];
+ modes.forEach(m=>el(m).onclick=()=>{routing=m;draw()});
+ el('demand').oninput=e=>{vehicles=+e.target.value;draw()};
+ function motion(){
+  el('panel').classList.toggle('paused',flowPaused);
+  el('flowToggle').textContent=flowPaused?t('▶ Show flow','▶ 播放车流'):t('Ⅱ Pause flow','Ⅱ 暂停车流');
+ }
+ el('flowToggle').onclick=()=>{flowPaused=!flowPaused;motion()};
  function draw(){
-  [!south,south,!noon,noon].forEach((on,i)=>el(['north','south','dawn','noon'][i]).setAttribute('aria-pressed',on));
-  el('stamp').textContent=(south?t('SOUTH GATE','南门守军'):t('NORTH GATE','北门守军'))+'  /  '+(noon?t('NOON','正午'):t('DAWN','清晨'));
-  el('note').textContent=noon?t('The banners were false. No relief force was confirmed.','清晨城外的援军旗帜是假的。'):south?t('A messenger brought a single order. Withdraw.','传令兵只留下一道军令。撤退。'):t('Beyond the walls, I see the banners of our allies.','城墙外，升起了援军的旗帜。');
-  el('gap').textContent=noon?t('We still do not know why the order to retreat was given.','旗帜的真伪已经查明。撤退令为何下达，仍缺证据。'):south?t('No explanation came with the order. We have heard nothing from the north.','军令没写缘由。北门外发生了什么，我们还不知道。'):t('I recognize the colors. I cannot see who carries them.','旗号看得清，举旗的人却认不出来。');
-  el('question').textContent=noon?t('Return to dawn. Which part of the story could you have known?','回到清晨，哪句话是当时还写不出来的？'):t('Could you tell what happened at the other gate?','只凭当前的消息，你能断定另一座城门发生了什么吗？');
-  const flag=(x,y)=>`<path d="M${x} ${y}v80" stroke="#4a302b" stroke-width="3"/><path d="M${x} ${y}q20 10 46 3l-10 14 10 12q-22 6-46-4" fill="#a73520"/>`;
-  el('land').innerHTML=`<svg viewBox="0 0 600 265" aria-hidden="true">
-  <defs><linearGradient id="haze" x2="0" y2="1"><stop stop-color="${noon?'#94c1c0':'#ea966b'}"/><stop offset="1" stop-color="#fff0bc"/></linearGradient>
-  <g id="tower"><path d="M-73 0h146v-56H-73z" fill="#68362c"/><path d="M-62-10H62v-36H-62z" fill="#ffcb80"/>
-  ${Array.from({length:9},(_,i)=>`<path d="M${-60+15*i} -8v-42" stroke="#522c29" stroke-width="6"/>`).join('')}
-  <path d="M-110-72Q-64-54-15-97L0-110 15-97Q64-54 110-72L88-50H-88Z" fill="#312627"/><path d="M-94-62H94" stroke="#c55c35" stroke-width="5"/></g></defs>
-  <rect width="600" height="265" fill="url(#haze)"/><circle cx="${south?428:148}" cy="${noon?58:117}" r="44" fill="#fff1c1"/>
-  <path d="M0 92L68 130 122 104 214 169 291 82 400 156 504 110 600 73V260H0" fill="#975b48" opacity=".34"/>
-  <path d="M0 176Q110 100 225 183T460 159L600 120V265H0" fill="#8a5242"/>
-  <g transform="translate(${south?204:374} 186)"><use href="#tower"/><use href="#tower" transform="translate(0 -71) scale(.72)"/></g>
-  ${!south?flag(61,121)+flag(124,137)+flag(179,112):''}
-  <path d="M0 197H600V265H0" fill="#462721"/>
-  ${Array.from({length:17},(_,i)=>`<rect x="${i*37}" y="180" width="25" height="21" fill="#462721"/>`).join('')}
-  <path d="M0 203H600M0 211H600" stroke="#925039" stroke-width="3"/>
-  <path d="M${south?169:339} 265v-16a35 35 0 0 1 70 0v16" fill="#211b1d"/>
-  <path d="M40 59q11-1 16 7 3-8 17-10M93 39q7-1 13 5 6-8 15-8" stroke="#633a2c" stroke-width="2" fill="none"/>
+  const n=vehicles, {link,fixed,shared,minutes,mean}=commute(n,routing);
+  const base=commute(n,'closed').mean, diff=mean-base;
+  const min=t(' min',' 分钟'), cars=t(' cars',' 辆');
+  const duration=x=>fmt(+x.toFixed(2))+min;
+  modes.forEach(m=>el(m).setAttribute('aria-pressed',m===routing));
+  setRange('demand',n,fmt(n)+cars);
+  el('time').textContent=duration(mean);
+  el('deltaTime').style.color=diff>0?'#ffb690':'#8fead3';
+  el('deltaTime').textContent=routing==='closed'?t('Baseline','原路网基准'):
+    (diff>0?'+':'')+duration(diff)+t(' vs. closed',' · 相比关闭时');
+  el('split').textContent=t('Shortcut users','走近路')+'  '+fmt(link)+' / '+fmt(n);
+  let message;
+  if(routing==='closed'){
+   message=t(`Each route carries ${fmt(fixed)} cars. Each driver spends ${minutes} minutes on a busy road and 45 on a fixed road.`,
+   `两条路线各走 ${fmt(fixed)} 辆车。每个人经过一段 ${minutes} 分钟的拥堵路和一段 45 分钟的定时路。`);
+  }else if(routing==='plan'){
+   const saved=commute(n,'open').mean-mean;
+   message=t(`Send ${fmt(link)} cars via C–D and ${fmt(fixed)} on each outer route. This saves ${duration(saved)} per driver on average versus free choice.`,
+   `近路安排 ${fmt(link)} 辆，两条外围路线各走 ${fmt(fixed)} 辆。相比自由选路，平均每人节省 ${duration(saved)}。`);
+  }else{
+   message=link===n?t(`Everyone takes C–D. Both busy roads now carry all ${fmt(n)} cars. Each takes ${minutes} min, so the trip takes ${duration(mean)} instead of ${duration(base)}.`,
+   `所有车都走近路，两段拥堵路各承受 ${fmt(n)} 辆车。每段要 ${minutes} 分钟，全程从 ${duration(base)} 变成 ${duration(mean)}。`):
+   t('Each busy road now takes 45 minutes. All three routes tie at 90 minutes. A driver switching routes alone gains nothing.',
+   '两段拥堵路都要 45 分钟，三条路线都要 90 分钟。任何一辆车单独改道都不会更快。');
+  }
+  el('explanation').textContent=message;
+  const road=(d,volume,color,x,y,time,shut=false)=>{
+   const stroke=volume?color:'#718698',w=6+volume/500;
+   return `<path d="${d}" stroke="#0a1a27" stroke-width="${w+7}"/>
+    <path d="${d}" stroke="${stroke}" stroke-width="${w}" opacity="${volume ? .78 : .55}" stroke-dasharray="${shut?'6 8':'none'}"/>
+    ${volume?`<path class="road-flow" d="${d}" stroke="#f2fffa" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 25"/>`:''}
+    <g transform="translate(${x} ${y})" text-anchor="middle" font-weight="600">
+    <rect x="-55" y="-25" width="110" height="51" rx="10" fill="#112838" stroke="${stroke}"/>
+    <text fill="white" font-size="18" y="-4">${shut?t('Closed','已关闭'):fmt(time)+t(' min',' 分')}</text>
+    <text fill="#bfced7" font-size="15" y="16">${fmt(volume)+cars}</text></g>`;
+  };
+  const busy='#ffac7d', free='#64ddc8';
+  el('network').innerHTML=`<svg viewBox="0 0 520 316" role="img" aria-label="${t('Road network from A to B','从 A 到 B 的路网')}">
+   <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b5dfec" opacity=".18"/></pattern></defs>
+   <rect width="520" height="316" fill="url(#grid)"/>
+   ${road('M34 158L260 32',shared,busy,120,68,minutes)}
+   ${road('M260 32L486 158',fixed,free,400,68,45)}
+   ${road('M34 158L260 284',fixed,free,120,248,45)}
+   ${road('M260 284L486 158',shared,busy,400,248,minutes)}
+   ${road('M260 32V284',link,'#70bfff',260,158,0,routing==='closed')}
+   ${routing==='closed'?'':'<path d="M250 206l10 10 10-10" stroke="white" stroke-width="4" fill="none"/>'}
+   ${[['A',34,158],['B',486,158],['C',260,32],['D',260,284]].map(([label,x,y])=>`<circle cx="${x}" cy="${y}" r="22" fill="#f0f9f7"/><text x="${x}" y="${y+7}" font-size="21" font-weight="700" text-anchor="middle" fill="#102332">${label}</text>`).join('')}
   </svg>`;
  }
- el('north').onclick=()=>{south=false;draw()};
- el('south').onclick=()=>{south=true;draw()};
- el('noon').onclick=()=>{noon=true;draw()};
- el('dawn').onclick=()=>{noon=false;draw()};
- draw();
+ draw();motion();
 }
 function show(auto=false){
  stop();
@@ -355,10 +440,10 @@ function show(auto=false){
  el('forward').textContent=t('Next · ','下一项 · ')+title((scene+1)%5)+' →';
  ids.forEach((id,i)=>{
   const btn=el('tab-'+id);
-  btn.innerHTML=icon(i)+title(i);
+  btn.innerHTML=icon(i)+(i<2&&!zh?'<span class="long">'+title(i)+'</span><span class="short">'+['Pricing','Profit'][i]+'</span>':title(i));
   if(i===scene)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current');
  });
- [shop,shop,search,orbit,gates][scene]();
+ [shop,shop,search,orbit,traffic][scene]();
  if(auto&&!seen.has(scene)&&el('play')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden){
   if(scene===3)el('zero').click();
   el('play').click();
